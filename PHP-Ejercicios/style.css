@@ -1,0 +1,780 @@
+/*
+ * MisEjercicios PHP
+ * Hoja de estilos independiente (CSS3)
+ * No requiere frameworks, fuentes externas ni otros archivos CSS.
+ */
+
+/* =========================================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL
+   ========================================================= */
+
+:root {
+    --color-principal: #6d3fc0;
+    --color-principal-oscuro: #512b98;
+    --color-principal-claro: #eee7fb;
+    --color-secundario: #8b5cf6;
+    --color-fondo: #f7f6fb;
+    --color-superficie: #ffffff;
+    --color-texto: #242033;
+    --color-texto-secundario: #6f6a7d;
+    --color-borde: #e8e4ef;
+    --color-exito: #16834b;
+    --color-exito-fondo: #e5f6ec;
+    --color-pendiente: #a56808;
+    --color-pendiente-fondo: #fff3d9;
+    --color-codigo: #201b2d;
+    --sombra-suave: 0 8px 24px rgba(43, 28, 73, 0.07);
+    --sombra-tarjeta: 0 4px 16px rgba(43, 28, 73, 0.06);
+    --radio-grande: 20px;
+    --radio-medio: 14px;
+    --radio-pequeno: 9px;
+    --ancho-contenido: 1160px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--color-principal);
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+a:hover {
+    color: var(--color-principal-oscuro);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+input[type="submit"],
+input[type="button"] {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--color-principal-claro);
+    color: var(--color-principal-oscuro);
+}
+
+/* =========================================================
+   2. ESTRUCTURA Y CONTENEDORES
+   ========================================================= */
+
+.contenedor,
+.container,
+.contenido,
+.contenedor-principal,
+main {
+    width: min(calc(100% - 40px), var(--ancho-contenido));
+    margin-right: auto;
+    margin-left: auto;
+}
+
+main {
+    min-height: 55vh;
+    padding-top: 36px;
+    padding-bottom: 56px;
+}
+
+section {
+    margin-bottom: 38px;
+}
+
+hr {
+    height: 1px;
+    border: 0;
+    background: var(--color-borde);
+    margin: 28px 0;
+}
+
+/* =========================================================
+   3. CABECERA Y NAVEGACIÓN
+   ========================================================= */
+
+header,
+.cabecera,
+.header {
+    background: var(--color-superficie);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+header .contenedor,
+header .container,
+.cabecera .contenedor,
+.header .contenedor,
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 76px;
+}
+
+.logo,
+.marca,
+header h1,
+.cabecera h1,
+.header h1 {
+    margin: 0;
+    color: var(--color-principal-oscuro);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+nav,
+.navegacion {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a,
+.navegacion a {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 14px;
+    border-radius: 9px;
+    color: var(--color-texto-secundario);
+    font-size: 0.94rem;
+    font-weight: 600;
+}
+
+nav a:hover,
+.navegacion a:hover,
+nav a.activo,
+.navegacion a.activo {
+    background: var(--color-principal-claro);
+    color: var(--color-principal-oscuro);
+}
+
+/* =========================================================
+   4. PORTADA PRINCIPAL
+   ========================================================= */
+
+.hero,
+.portada,
+.seccion-portada {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(32px, 6vw, 64px);
+    border-radius: var(--radio-grande);
+    background: linear-gradient(130deg, #5d35a8 0%, #8054d5 58%, #9b78e8 100%);
+    color: #ffffff;
+    box-shadow: var(--sombra-suave);
+}
+
+.hero h1,
+.portada h1,
+.seccion-portada h1 {
+    max-width: 760px;
+    margin: 0 0 14px;
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 3.15rem);
+    line-height: 1.15;
+    letter-spacing: -1.2px;
+}
+
+.hero p,
+.portada p,
+.seccion-portada p {
+    max-width: 720px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.08rem;
+}
+
+.hero .boton,
+.portada .boton {
+    margin-top: 24px;
+}
+
+/* =========================================================
+   5. TÍTULOS Y TEXTOS
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--color-texto);
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    letter-spacing: -0.8px;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    letter-spacing: -0.4px;
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+p {
+    margin-top: 0;
+}
+
+.descripcion,
+.texto-secundario,
+.text-muted {
+    color: var(--color-texto-secundario);
+}
+
+.titulo-seccion {
+    margin: 0 0 8px;
+}
+
+.subtitulo-seccion {
+    margin: 0 0 24px;
+    color: var(--color-texto-secundario);
+}
+
+/* =========================================================
+   6. TARJETAS DE RELACIONES
+   ========================================================= */
+
+.grid-relaciones,
+.relaciones-grid,
+.tarjetas,
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 22px;
+}
+
+.tarjeta,
+.card,
+.tarjeta-relacion,
+.relacion-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-grande);
+    background: var(--color-superficie);
+    box-shadow: var(--sombra-tarjeta);
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.tarjeta:hover,
+.card:hover,
+.tarjeta-relacion:hover,
+.relacion-card:hover {
+    transform: translateY(-4px);
+    border-color: #d7c8f2;
+    box-shadow: var(--sombra-suave);
+}
+
+.tarjeta h2,
+.tarjeta h3,
+.card h2,
+.card h3,
+.tarjeta-relacion h2,
+.tarjeta-relacion h3,
+.relacion-card h2,
+.relacion-card h3 {
+    margin: 12px 0 10px;
+}
+
+.tarjeta p,
+.card p,
+.tarjeta-relacion p,
+.relacion-card p {
+    color: var(--color-texto-secundario);
+}
+
+.tarjeta .boton,
+.card .boton,
+.tarjeta-relacion .boton,
+.relacion-card .boton {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.numero-relacion,
+.numero,
+.etiqueta-numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: var(--color-principal-claro);
+    color: var(--color-principal-oscuro);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+/* =========================================================
+   7. INDICADORES DE ESTADO
+   ========================================================= */
+
+.estado,
+.badge,
+.etiqueta-estado {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    width: fit-content;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.disponible,
+.estado-disponible {
+    background: var(--color-exito-fondo);
+    color: var(--color-exito);
+}
+
+.pendiente,
+.estado-pendiente {
+    background: var(--color-pendiente-fondo);
+    color: var(--color-pendiente);
+}
+
+/* =========================================================
+   8. BOTONES Y ENLACES DE ACCIÓN
+   ========================================================= */
+
+.boton,
+.btn,
+button.boton,
+input[type="submit"].boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 10px 18px;
+    border: 1px solid var(--color-principal);
+    border-radius: 11px;
+    background: var(--color-principal);
+    color: #ffffff;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.2s ease, transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.boton:hover,
+.btn:hover,
+button.boton:hover,
+input[type="submit"].boton:hover {
+    transform: translateY(-1px);
+    background: var(--color-principal-oscuro);
+    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(109, 63, 192, 0.2);
+}
+
+.boton-secundario,
+.btn-secundario {
+    border-color: var(--color-borde);
+    background: #ffffff;
+    color: var(--color-principal-oscuro);
+}
+
+.boton-secundario:hover,
+.btn-secundario:hover {
+    border-color: #d7c8f2;
+    background: var(--color-principal-claro);
+    color: var(--color-principal-oscuro);
+}
+
+/* =========================================================
+   9. LISTADOS DE EJERCICIOS
+   ========================================================= */
+
+.lista-ejercicios,
+.ejercicios,
+.lista {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lista-ejercicios li,
+.ejercicios li,
+.lista li {
+    min-width: 0;
+    padding: 15px 18px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-medio);
+    background: var(--color-superficie);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lista-ejercicios li:hover,
+.ejercicios li:hover,
+.lista li:hover {
+    transform: translateX(3px);
+    border-color: #d7c8f2;
+}
+
+.lista-ejercicios a,
+.ejercicios a,
+.lista a {
+    color: var(--color-principal-oscuro);
+    font-weight: 650;
+}
+
+.lista-ejercicios a:hover,
+.ejercicios a:hover,
+.lista a:hover {
+    text-decoration: underline;
+}
+
+.ejercicio,
+.tarjeta-ejercicio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 17px 19px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-medio);
+    background: var(--color-superficie);
+    box-shadow: 0 2px 8px rgba(43, 28, 73, 0.035);
+}
+
+.ejercicio h3,
+.tarjeta-ejercicio h3 {
+    margin: 0;
+}
+
+/* =========================================================
+   10. CONTENIDO Y BLOQUES DE CÓDIGO PHP
+   ========================================================= */
+
+.contenido-ejercicio,
+.detalle-ejercicio,
+.panel {
+    padding: clamp(20px, 4vw, 32px);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-grande);
+    background: var(--color-superficie);
+    box-shadow: var(--sombra-tarjeta);
+}
+
+pre,
+pre code,
+.codigo,
+.codigo-php {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radio-medio);
+    background: var(--color-codigo);
+    color: #f4efff;
+    font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    tab-size: 4;
+}
+
+pre,
+.codigo,
+.codigo-php {
+    padding: 20px;
+}
+
+pre code {
+    padding: 0;
+    white-space: pre;
+}
+
+code {
+    font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+:not(pre) > code {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--color-principal-claro);
+    color: var(--color-principal-oscuro);
+    font-size: 0.9em;
+}
+
+/* =========================================================
+   11. FORMULARIOS
+   ========================================================= */
+
+form {
+    max-width: 100%;
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: var(--color-texto);
+    font-weight: 650;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+select,
+textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #dcd6e7;
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--color-texto);
+    outline: none;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14);
+}
+
+/* =========================================================
+   12. TABLAS Y MENSAJES
+   ========================================================= */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-superficie);
+}
+
+th,
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--color-borde);
+    text-align: left;
+}
+
+th {
+    background: var(--color-principal-claro);
+    color: var(--color-principal-oscuro);
+    font-weight: 750;
+}
+
+.mensaje,
+.alerta {
+    padding: 14px 17px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-medio);
+    background: #ffffff;
+}
+
+.mensaje-exito,
+.alerta-exito {
+    border-color: #bce7ca;
+    background: var(--color-exito-fondo);
+    color: var(--color-exito);
+}
+
+.mensaje-error,
+.alerta-error {
+    border-color: #f2c4c4;
+    background: #fff0f0;
+    color: #a52c2c;
+}
+
+/* =========================================================
+   13. PIE DE PÁGINA
+   ========================================================= */
+
+footer,
+.pie,
+.footer {
+    margin-top: 40px;
+    padding: 25px 20px;
+    border-top: 1px solid var(--color-borde);
+    background: var(--color-superficie);
+    color: var(--color-texto-secundario);
+    text-align: center;
+}
+
+footer p,
+.pie p,
+.footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   14. ACCESIBILIDAD
+   ========================================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(139, 92, 246, 0.55);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* =========================================================
+   15. DISEÑO RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 760px) {
+    .contenedor,
+    .container,
+    .contenido,
+    .contenedor-principal,
+    main {
+        width: min(calc(100% - 28px), var(--ancho-contenido));
+    }
+
+    header .contenedor,
+    header .container,
+    .cabecera .contenedor,
+    .header .contenedor,
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 10px;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    nav,
+    .navegacion {
+        width: 100%;
+        gap: 5px;
+    }
+
+    nav a,
+    .navegacion a {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+
+    main {
+        padding-top: 24px;
+        padding-bottom: 38px;
+    }
+
+    .hero,
+    .portada,
+    .seccion-portada {
+        padding: 30px 24px;
+        border-radius: 16px;
+    }
+
+    .grid-relaciones,
+    .relaciones-grid,
+    .tarjetas,
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .tarjeta,
+    .card,
+    .tarjeta-relacion,
+    .relacion-card {
+        padding: 21px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 15px;
+    }
+
+    .logo,
+    .marca,
+    header h1,
+    .cabecera h1,
+    .header h1 {
+        font-size: 1.2rem;
+    }
+
+    .ejercicio,
+    .tarjeta-ejercicio {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .boton,
+    .btn {
+        max-width: 100%;
+    }
+
+    pre,
+    .codigo,
+    .codigo-php {
+        padding: 14px;
+        font-size: 0.82rem;
+    }
+
+    th,
+    td {
+        padding: 9px 10px;
+    }
+}
