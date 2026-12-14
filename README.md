@@ -29,7 +29,7 @@ En este repositorio se almacenarán los apuntes, ejercicios y prácticas realiza
 Desarrollo-Web-Entorno-Servidor/
 │
 ├── README.md
-├── Ejercicios/
+├── PHP-Ejercicios/
 ├── Practicas/
 └── Proyectos/
 ```
